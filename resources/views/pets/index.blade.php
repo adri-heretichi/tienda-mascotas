@@ -12,9 +12,28 @@
         </div>
     @endif
 
-    <div class="actions">
-        <a href="{{ route('pets.create') }}" class="btn">➕ Registrar Nueva Mascota</a>
-    </div>
+   <div class="actions">
+    <a href="{{ route('pets.create') }}" class="btn">➕ Registrar Nueva Mascota</a>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+    <form method="GET" action="{{ route('pets.index') }}">
+        <div class="form-group">
+            <label>Filtrar por especie:</label>
+            <input
+                type="text"
+                name="buscar"
+                placeholder="Ej. Gato, Perro, Loro"
+                value="{{ request('buscar') }}"
+            >
+        </div>
+
+        <button type="submit" class="btn">Buscar</button>
+        <a href="{{ route('pets.index') }}" class="btn btn-secondary">Limpiar</a>
+    </form>
+</div>
+
+<table class="table">
 
     <table class="table">
         <thead>
@@ -38,7 +57,7 @@
     </table>
 
     <div style="margin-top: 20px;">
-        {{ $pets->links() }}
+        {{ $pets->appends(request()->query())->links() }}
     </div>
 </div>
 @endsection
